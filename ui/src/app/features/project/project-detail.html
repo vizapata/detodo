@@ -1,0 +1,59 @@
+<section class="page">
+  <p><a routerLink="/dashboard">← Back to dashboard</a></p>
+
+  @if (loadError(); as e) {
+    <div class="card empty" role="alert">
+      <p>{{ e }}</p>
+      <a class="btn" routerLink="/dashboard">Back to dashboard</a>
+    </div>
+  } @else if (project(); as p) {
+    <article class="card project-info">
+      <header class="project-head">
+        <div>
+          <h1>{{ p.title }}</h1>
+          <p class="muted small">Scope: {{ p.scope.name }}</p>
+        </div>
+        <app-status-badge [status]="p.status" />
+      </header>
+
+      @if (p.description) {
+        <p class="description pre-line">{{ p.description }}</p>
+      } @else {
+        <p class="muted">No description.</p>
+      }
+
+      <div class="progress-row">
+        <div class="progress" role="progressbar" [attr.aria-valuenow]="p.progress" aria-valuemin="0" aria-valuemax="100"
+          [attr.aria-label]="'Progress ' + formatProgress(p.progress)">
+          <div class="progress-bar" [class]="'progress-bar status-' + p.status" [style.width.%]="p.progress"></div>
+        </div>
+        <strong>{{ formatProgress(p.progress) }}</strong>
+        <span class="muted small">{{ p.doneCount }} of {{ p.taskCount }} tasks done</span>
+      </div>
+
+      <dl class="meta">
+        <div><dt>Created by</dt><dd><app-user-name [user]="p.createdBy" /></dd></div>
+        <div><dt>Created</dt><dd>{{ p.createdAt | date: 'medium' }}</dd></div>
+        @if (elapsed(); as el) {
+          <div><dt>{{ completed() ? 'Total time' : 'Elapsed' }}</dt><dd>{{ el }}</dd></div>
+        }
+      </dl>
+
+      <div class="actions">
+        <button type="button" class="btn" [disabled]="completed()" aria-describedby="completed-note" (click)="edit()">Edit</button>
+        <button type="button" class="btn" (click)="clone()">Clone</button>
+        <button type="button" class="btn danger" (click)="remove()">Delete</button>
+      </div>
+      @if (completed()) {
+        <p id="completed-note" class="note">This project is completed. It is read-only: you can still comment, view archived tasks, clone or delete it.</p>
+      }
+    </article>
+
+    <div class="detail-grid">
+      <app-tasks-panel [project]="p" [rev]="tasksRev()" (projectChanged)="onProjectChanged($event)" (conflict)="refreshAll()" />
+      <app-comments-panel [project]="p" [rev]="commentsRev()" (commentAdded)="onCommentAdded($event)" (conflict)="refreshAll()" />
+    </div>
+  } @else if (loading()) {
+    <p class="muted" role="status">Loading project…</p>
+  }
+</section>

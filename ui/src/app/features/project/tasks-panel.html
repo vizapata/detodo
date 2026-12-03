@@ -1,0 +1,116 @@
+<section class="card panel" aria-labelledby="tasks-heading">
+  <header class="panel-head">
+    <h2 id="tasks-heading">Tasks <span class="muted small">({{ project().doneCount }}/{{ project().taskCount }} done)</span></h2>
+    <div class="panel-tools">
+      <label class="check small" for="show-archived">
+        <input id="show-archived" type="checkbox" [checked]="showArchived()" (change)="setShowArchived($event)" />
+        Show archived
+      </label>
+      @if (!readOnly() && hasDoneActive()) {
+        <button type="button" class="btn small" [disabled]="busy()" (click)="cleanup()">Clean up</button>
+      }
+      @if (!readOnly() && showArchived() && hasArchived()) {
+        <button type="button" class="btn small" [disabled]="busy()" (click)="unarchiveAll()">Unarchive all</button>
+      }
+    </div>
+  </header>
+
+  @if (!readOnly()) {
+    <form class="add-task" (ngSubmit)="add()" novalidate>
+      <label class="sr-only" for="new-task">New task title</label>
+      <input id="new-task" name="newTask" maxlength="200" placeholder="Add a task…" autocomplete="off" [(ngModel)]="newTitle" />
+      <button type="submit" class="btn primary" [disabled]="busy() || !newTitle().trim() || !!newTitleError()">Add</button>
+    </form>
+    @if (newTitleError(); as e) {
+      <p class="error small">{{ e }}</p>
+    }
+  } @else {
+    <p class="note">Tasks of a completed project can't be changed.</p>
+  }
+
+  @if (undo().length > 0) {
+    <div class="undo-list" role="status" aria-live="polite">
+      @for (u of undo(); track u.key) {
+        <div class="undo">
+          <span>Task “{{ u.title }}” deleted.</span>
+          <button type="button" class="btn small" [disabled]="busy()" (click)="undoDelete(u)">Undo</button>
+          <button type="button" class="icon-btn" aria-label="Dismiss" (click)="dismissUndo(u)">×</button>
+        </div>
+      }
+    </div>
+  }
+
+  @if (loadError(); as e) {
+    <p class="error" role="alert">{{ e }} <button type="button" class="btn small" (click)="reload()">Retry</button></p>
+  }
+
+  @if (loading()) {
+    <p class="muted" role="status">Loading tasks…</p>
+  } @else if (tasks().length === 0) {
+    <p class="muted empty-line">{{ showArchived() ? 'No tasks.' : 'No tasks yet.' }}</p>
+  } @else {
+    <ul class="task-list" cdkDropList [cdkDropListDisabled]="readOnly()" (cdkDropListDropped)="drop($event)" aria-label="Tasks">
+      @for (t of tasks(); track t.id; let i = $index) {
+        <li class="task" cdkDrag [cdkDragDisabled]="!canDrag(t)" [class.done]="t.done" [class.archived]="t.archived"
+          [class.mine]="t.assignee?.id && t.assignee?.id === meId()">
+          @if (!readOnly() && !t.archived) {
+            <button type="button" class="handle" cdkDragHandle aria-label="Reorder task. Use Alt plus arrow keys to move." [disabled]="!canDrag(t)"
+              (keydown)="onHandleKey($event, i)">⋮⋮</button>
+          } @else {
+            <span class="handle placeholder" aria-hidden="true"></span>
+          }
+
+          <input type="checkbox" class="task-check" [checked]="t.done" [disabled]="readOnly() || t.archived || busy()"
+            [attr.aria-label]="'Mark “' + t.title + '” as ' + (t.done ? 'not done' : 'done')" (change)="toggle(t, $event)" />
+
+          <div class="task-main">
+            @if (editingId() === t.id) {
+              <input #editInput class="task-edit" maxlength="200" [attr.aria-label]="'Edit title of ' + t.title" [ngModel]="editTitle()"
+                (ngModelChange)="editTitle.set($event)" (keydown.enter)="saveEdit(t)" (keydown.escape)="cancelEdit()" />
+            } @else {
+              <span class="task-title">{{ t.title }}</span>
+              @if (t.archived) {
+                <span class="tag">Archived</span>
+              }
+              @if (t.assignee?.id && t.assignee?.id === meId()) {
+                <span class="tag mine-tag">Assigned to you</span>
+              }
+            }
+            <span class="muted small">by <app-user-name [user]="t.createdBy" /></span>
+          </div>
+
+          <label class="sr-only" [for]="'assignee-' + t.id">Assignee of {{ t.title }}</label>
+          <select class="assignee" [id]="'assignee-' + t.id" [disabled]="readOnly() || t.archived || busy()" (change)="assign(t, $event)">
+            <option value="" [selected]="!t.assignee">Unassigned</option>
+            @if (!assigneeKnown(t) && t.assignee) {
+              <option [value]="t.assignee.id" selected>{{ t.assignee.name }}</option>
+            }
+            @for (m of members(); track m.id) {
+              <option [value]="m.id" [selected]="t.assignee?.id === m.id">{{ m.displayName }}{{ m.blocked ? ' (blocked)' : '' }}</option>
+            }
+          </select>
+
+          <div class="task-actions">
+            @if (editingId() === t.id) {
+              <button type="button" class="btn small primary" (click)="saveEdit(t)">Save</button>
+              <button type="button" class="btn small" (click)="cancelEdit()">Cancel</button>
+            } @else {
+              @if (!readOnly() && !t.archived) {
+                <button type="button" class="btn small" [disabled]="busy()" [attr.aria-label]="'Edit ' + t.title" (click)="startEdit(t)">Edit</button>
+              }
+              @if (!readOnly() && t.done && !t.archived) {
+                <button type="button" class="btn small" [disabled]="busy()" [attr.aria-label]="'Archive ' + t.title" (click)="archive(t)">Archive</button>
+              }
+              @if (!readOnly() && t.archived) {
+                <button type="button" class="btn small" [disabled]="busy()" [attr.aria-label]="'Unarchive ' + t.title" (click)="unarchive(t)">Unarchive</button>
+              }
+              @if (!readOnly()) {
+                <button type="button" class="btn small danger" [disabled]="busy()" [attr.aria-label]="'Delete ' + t.title" (click)="remove(t)">Delete</button>
+              }
+            }
+          </div>
+        </li>
+      }
+    </ul>
+  }
+</section>

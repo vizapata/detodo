@@ -1,0 +1,109 @@
+<section class="card panel" aria-labelledby="comments-heading">
+  <header class="panel-head">
+    <h2 id="comments-heading">Comments <span class="muted small">({{ total() }})</span></h2>
+  </header>
+
+  <form class="comment-form" (ngSubmit)="submit()" novalidate>
+    <div class="field">
+      <label for="comment-text">Add a comment (optional when changing status)</label>
+      <textarea id="comment-text" name="text" rows="3" [attr.maxlength]="maxText" [ngModel]="text()" (ngModelChange)="text.set($event)"
+        placeholder="Write a comment…"></textarea>
+      <span class="muted small counter" [class.error]="text().length > maxText">{{ text().length }}/{{ maxText }}</span>
+    </div>
+
+    <div class="form-row">
+      @if (!completed()) {
+        <div class="field">
+          <label for="comment-status">Status</label>
+          <select id="comment-status" name="status" [value]="selectedStatus()" (change)="onSelectStatus($event)">
+            @for (s of statusOptions(); track s) {
+              <option [value]="s" [selected]="s === selectedStatus()">{{ statusLabel(s) }}{{ s === project().status ? ' (current)' : '' }}</option>
+            }
+          </select>
+        </div>
+      } @else {
+        <p class="note">The status of a completed project can't change, but you can still comment.</p>
+      }
+      <button type="submit" class="btn primary" [disabled]="!canSubmit()">
+        {{ statusChanged() ? 'Comment & change status' : 'Add comment' }}
+      </button>
+    </div>
+    @if (!completed() && !text().trim() && !statusChanged()) {
+      <p class="muted small">Write a comment or pick a different status to enable the button.</p>
+    }
+    @if (formError(); as e) {
+      <p class="error" role="alert">{{ e }}</p>
+    }
+  </form>
+
+  <div class="filters compact" role="search" aria-label="Filter comments">
+    <div class="field grow">
+      <label for="c-q">Search text</label>
+      <input id="c-q" type="search" [value]="q()" (input)="onQuery($event)" placeholder="Search…" />
+    </div>
+    <div class="field">
+      <label for="c-status">Status change</label>
+      <select id="c-status" [value]="statusFilter()" (change)="onStatusFilter($event)">
+        <option value="" [selected]="statusFilter() === ''">Any</option>
+        @for (s of allStatuses; track s) {
+          <option [value]="s" [selected]="statusFilter() === s">{{ statusLabel(s) }}</option>
+        }
+      </select>
+    </div>
+    <div class="field">
+      <label for="c-from">From</label>
+      <input id="c-from" type="date" [value]="from()" [max]="to()" (change)="onFrom($event)" />
+    </div>
+    <div class="field">
+      <label for="c-to">To</label>
+      <input id="c-to" type="date" [value]="to()" [min]="from()" (change)="onTo($event)" />
+    </div>
+    <div class="field">
+      <label for="c-sort">Sort by</label>
+      <select id="c-sort" [value]="sort()" (change)="onSort($event)">
+        <option value="date" [selected]="sort() === 'date'">Date</option>
+        <option value="status" [selected]="sort() === 'status'">Status</option>
+        <option value="text" [selected]="sort() === 'text'">Comment text</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="c-dir">Order</label>
+      <select id="c-dir" [value]="dir()" (change)="onDir($event)">
+        <option value="desc" [selected]="dir() === 'desc'">Descending</option>
+        <option value="asc" [selected]="dir() === 'asc'">Ascending</option>
+      </select>
+    </div>
+    @if (hasFilters()) {
+      <button type="button" class="btn small" (click)="clearFilters()">Clear filters</button>
+    }
+  </div>
+
+  @if (loadError(); as e) {
+    <p class="error" role="alert">{{ e }} <button type="button" class="btn small" (click)="reload()">Retry</button></p>
+  }
+
+  @if (loading()) {
+    <p class="muted" role="status">Loading comments…</p>
+  } @else if (items().length === 0) {
+    <p class="muted empty-line">{{ hasFilters() ? 'No comments match the filters.' : 'No comments yet.' }}</p>
+  } @else {
+    <ol class="comment-list">
+      @for (c of items(); track c.id) {
+        <li class="comment" [class.system]="c.type === 'system'">
+          <div class="comment-head">
+            <strong><app-user-name [user]="c.createdBy" /></strong>
+            @if (c.type === 'system') {
+              <span class="tag" title="Generated automatically">system</span>
+            }
+            @if (c.statusChange) {
+              <app-status-badge [status]="c.statusChange" />
+            }
+            <time class="muted small" [attr.datetime]="c.createdAt">{{ c.createdAt | date: 'medium' }}</time>
+          </div>
+          <p class="pre-line">{{ c.text }}</p>
+        </li>
+      }
+    </ol>
+    <app-pager [page]="page()" [pageSize]="pageSize()" [total]="total()" (pageChange)="page.set($event)" (pageSizeChange)="onPageSize($event)" />
+  }
+</section>

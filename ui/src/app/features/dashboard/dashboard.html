@@ -1,0 +1,117 @@
+<section class="page">
+  @if (auth.me(); as me) {
+    @if (me.scopes.length === 0) {
+      <div class="card empty">
+        <h1>No scopes assigned</h1>
+        <p>You are not assigned to any scope yet. Please contact the administrator.</p>
+        @if (me.isAdmin) {
+          <p><a routerLink="/admin">Open the admin area</a> to create scopes and assign yourself to them.</p>
+        }
+      </div>
+    } @else {
+      <div class="page-head">
+        <h1>Projects</h1>
+        <div class="head-actions">
+          <label class="inline-field" for="scope-switch">
+            Scope
+            <select id="scope-switch" [value]="state.scopeId()" (change)="switchScope($event)">
+              @for (s of me.scopes; track s.slug) {
+                <option [value]="s.slug" [selected]="s.slug === state.scopeId()">{{ s.name }}</option>
+              }
+            </select>
+          </label>
+          <button type="button" class="btn primary" (click)="newProject()">New project</button>
+        </div>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Project state">
+        <button type="button" role="tab" id="tab-pending" class="tab" [class.active]="state.tab() === 'pending'"
+          [attr.aria-selected]="state.tab() === 'pending'" aria-controls="project-panel" (click)="state.setTab('pending')">Pending</button>
+        <button type="button" role="tab" id="tab-done" class="tab" [class.active]="state.tab() === 'done'"
+          [attr.aria-selected]="state.tab() === 'done'" aria-controls="project-panel" (click)="state.setTab('done')">Done</button>
+      </div>
+
+      <div class="filters" role="search">
+        <div class="field grow">
+          <label for="flt-q">Search title or description</label>
+          <input id="flt-q" type="search" [value]="state.q()" (input)="onQuery($event)" placeholder="Search…" />
+        </div>
+        @if (state.tab() === 'pending') {
+          <div class="field">
+            <label for="flt-status">Status</label>
+            <select id="flt-status" [value]="state.status()" (change)="onStatus($event)">
+              <option value="" [selected]="state.status() === ''">All pending</option>
+              @for (s of pendingStatuses; track s) {
+                <option [value]="s" [selected]="state.status() === s">{{ statusLabel(s) }}</option>
+              }
+            </select>
+          </div>
+        }
+        <label class="check" for="flt-me">
+          <input id="flt-me" type="checkbox" [checked]="state.assignedToMe()" (change)="onAssigned($event)" />
+          Assigned to me
+        </label>
+        @if (state.hasFilters()) {
+          <button type="button" class="btn small" (click)="clearFilters()">Clear filters</button>
+        }
+      </div>
+
+      @if (error(); as e) {
+        <p class="error" role="alert">{{ e }} <button type="button" class="btn small" (click)="refresh()">Retry</button></p>
+      }
+
+      <div id="project-panel" role="tabpanel" [attr.aria-labelledby]="state.tab() === 'pending' ? 'tab-pending' : 'tab-done'"
+        [attr.aria-busy]="loading()">
+        @if (loaded() && items().length === 0 && !loading()) {
+          <div class="card empty">
+            <p><strong>No projects found.</strong></p>
+            @if (state.hasFilters()) {
+              <button type="button" class="btn" (click)="clearFilters()">Clear filters</button>
+            }
+          </div>
+        } @else {
+          <div class="table-wrap" [class.loading]="loading()">
+            <table class="table">
+              <caption class="sr-only">Projects in {{ scopeName() }}</caption>
+              <thead>
+                <tr>
+                  @for (c of columns; track c.key) {
+                    <th scope="col" [attr.aria-sort]="ariaSort(c.key)">
+                      <button type="button" class="sort-btn" (click)="sortBy(c.key)">
+                        {{ c.label }}
+                        <span aria-hidden="true" class="sort-arrow">{{ state.sort() === c.key ? (state.dir() === 'asc' ? '▲' : '▼') : '' }}</span>
+                      </button>
+                    </th>
+                  }
+                  <th scope="col">Created by</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (p of items(); track p.id) {
+                  <tr class="row-link" (click)="open(p)">
+                    <td data-label="Title"><a [routerLink]="['/projects', p.id]" (click)="$event.stopPropagation()">{{ p.title }}</a></td>
+                    <td data-label="Status"><app-status-badge [status]="p.status" /></td>
+                    <td data-label="Progress">
+                      <div class="progress-cell">
+                        <div class="progress" role="progressbar" [attr.aria-valuenow]="p.progress" aria-valuemin="0" aria-valuemax="100"
+                          [attr.aria-label]="'Progress ' + formatProgress(p.progress)">
+                          <div class="progress-bar" [class]="'progress-bar status-' + p.status" [style.width.%]="p.progress"></div>
+                        </div>
+                        <span>{{ formatProgress(p.progress) }}</span>
+                        <span class="muted small">({{ p.doneCount }}/{{ p.taskCount }})</span>
+                      </div>
+                    </td>
+                    <td data-label="Created">{{ p.createdAt | date: 'mediumDate' }}</td>
+                    <td data-label="Created by"><app-user-name [user]="p.createdBy" /></td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+          <app-pager [page]="state.page()" [pageSize]="state.pageSize()" [total]="total()"
+            (pageChange)="state.page.set($event)" (pageSizeChange)="state.setPageSize($event)" />
+        }
+      </div>
+    }
+  }
+</section>
