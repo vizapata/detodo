@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { AuthService } from './core/auth.service';
+import { ThemeService } from './core/theme.service';
 import { DialogService } from './ui/dialog.service';
 import { ToastHost } from './ui/toast-host';
 import { ToastService } from './ui/toast.service';
@@ -25,6 +26,9 @@ import { errorMessage } from './core/api-error';
           <summary class="max-w-[40vw] cursor-pointer list-none truncate rounded-full border border-border px-2.5 py-1 [&::-webkit-details-marker]:hidden" aria-label="User menu">{{ me.displayName }}</summary>
           <div class="absolute top-[calc(100%+6px)] right-0 flex min-w-55 flex-col gap-2 rounded-lg border border-border bg-surface p-3 shadow-[0_8px_24px_rgb(0_0_0/0.15)]">
             <p class="text-muted text-sm">{{ me.username }} · {{ me.email }}</p>
+            <button type="button" class="btn btn-sm" role="switch" [attr.aria-checked]="theme.dark()" (click)="theme.toggle()">
+              Dark mode: {{ theme.dark() ? 'on' : 'off' }}
+            </button>
             <button type="button" class="btn btn-sm" (click)="menu.open = false; changePassword()">Change password</button>
             <button type="button" class="btn btn-sm" (click)="menu.open = false; logout()">Log out</button>
           </div>
@@ -37,6 +41,7 @@ import { errorMessage } from './core/api-error';
 })
 export class App {
   protected readonly auth = inject(AuthService);
+  protected readonly theme = inject(ThemeService);
   private readonly dialogs = inject(DialogService);
   private readonly toast = inject(ToastService);
 

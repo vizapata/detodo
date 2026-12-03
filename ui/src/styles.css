@@ -1,55 +1,39 @@
-/* detodo — Tailwind CSS v4. Semantic colour tokens switch with prefers-color-scheme, so utilities
+/* detodo — Tailwind CSS v4. Semantic colour tokens switch with the colour scheme (system, or the user menu's dark-mode toggle), so utilities
    like `bg-surface text-muted` need no `dark:` variants. Layout lives in template utilities; only
    repeated primitives (buttons, fields, tables…) are components below. */
 @import 'tailwindcss';
 
 :root {
-  --bg: #f6f7f9;
-  --surface: #ffffff;
-  --surface-2: #f0f2f5;
-  --fg: #1c2330;
-  --muted: #5d6778;
-  --border: #d9dee6;
-  --primary: #2457d6;
-  --on-primary: #ffffff;
-  --danger: #b42318;
-  --danger-bg: #fdecea;
-  --focus: #1a73e8;
-  --mine: #fff8db;
-  --st-not_started-fg: #4b5563;
-  --st-not_started-bg: #e5e7eb;
-  --st-in_progress-fg: #1d4ed8;
-  --st-in_progress-bg: #dbeafe;
-  --st-blocked-fg: #b42318;
-  --st-blocked-bg: #fee2e2;
-  --st-completed-fg: #15803d;
-  --st-completed-bg: #dcfce7;
+  /* light-dark() follows color-scheme: the system setting by default, or the user's choice below */
   color-scheme: light dark;
+  --bg: light-dark(#f6f7f9, #12151b);
+  --surface: light-dark(#ffffff, #1b2029);
+  --surface-2: light-dark(#f0f2f5, #232a36);
+  --fg: light-dark(#1c2330, #e8ecf3);
+  --muted: light-dark(#5d6778, #9aa5b8);
+  --border: light-dark(#d9dee6, #323b4a);
+  --primary: light-dark(#2457d6, #6b9bff);
+  --on-primary: light-dark(#ffffff, #0b1220);
+  --danger: light-dark(#b42318, #ff8a80);
+  --danger-bg: light-dark(#fdecea, #3a1c1a);
+  --focus: light-dark(#1a73e8, #8ab4ff);
+  --mine: light-dark(#fff8db, #3a3315);
+  --st-not_started-fg: light-dark(#4b5563, #cbd2dc);
+  --st-not_started-bg: light-dark(#e5e7eb, #323b4a);
+  --st-in_progress-fg: light-dark(#1d4ed8, #9ec1ff);
+  --st-in_progress-bg: light-dark(#dbeafe, #1c2f57);
+  --st-blocked-fg: light-dark(#b42318, #ff9d95);
+  --st-blocked-bg: light-dark(#fee2e2, #4a1f1c);
+  --st-completed-fg: light-dark(#15803d, #7ee0a0);
+  --st-completed-bg: light-dark(#dcfce7, #153523);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #12151b;
-    --surface: #1b2029;
-    --surface-2: #232a36;
-    --fg: #e8ecf3;
-    --muted: #9aa5b8;
-    --border: #323b4a;
-    --primary: #6b9bff;
-    --on-primary: #0b1220;
-    --danger: #ff8a80;
-    --danger-bg: #3a1c1a;
-    --focus: #8ab4ff;
-    --mine: #3a3315;
-    --st-not_started-fg: #cbd2dc;
-    --st-not_started-bg: #323b4a;
-    --st-in_progress-fg: #9ec1ff;
-    --st-in_progress-bg: #1c2f57;
-    --st-blocked-fg: #ff9d95;
-    --st-blocked-bg: #4a1f1c;
-    --st-completed-fg: #7ee0a0;
-    --st-completed-bg: #153523;
-  }
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
 }
 
 @theme inline {
