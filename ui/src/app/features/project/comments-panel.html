@@ -1,17 +1,17 @@
-<section class="card panel" aria-labelledby="comments-heading">
-  <header class="panel-head">
-    <h2 id="comments-heading">Comments <span class="muted small">({{ total() }})</span></h2>
+<section class="card" aria-labelledby="comments-heading">
+  <header class="mb-3 flex flex-wrap items-center justify-between gap-2">
+    <h2 id="comments-heading">Comments <span class="text-muted text-sm">({{ total() }})</span></h2>
   </header>
 
-  <form class="comment-form" (ngSubmit)="submit()" novalidate>
+  <form class="" (ngSubmit)="submit()" novalidate>
     <div class="field">
       <label for="comment-text">Add a comment (optional when changing status)</label>
       <textarea id="comment-text" name="text" rows="3" [attr.maxlength]="maxText" [ngModel]="text()" (ngModelChange)="text.set($event)"
         placeholder="Write a comment…"></textarea>
-      <span class="muted small counter" [class.error]="text().length > maxText">{{ text().length }}/{{ maxText }}</span>
+      <span class="text-muted text-sm text-right" [class.text-danger]="text().length > maxText">{{ text().length }}/{{ maxText }}</span>
     </div>
 
-    <div class="form-row">
+    <div class="flex flex-wrap items-end gap-3 [&_.field]:mb-0">
       @if (!completed()) {
         <div class="field">
           <label for="comment-status">Status</label>
@@ -24,20 +24,20 @@
       } @else {
         <p class="note">The status of a completed project can't change, but you can still comment.</p>
       }
-      <button type="submit" class="btn primary" [disabled]="!canSubmit()">
+      <button type="submit" class="btn btn-primary" [disabled]="!canSubmit()">
         {{ statusChanged() ? 'Comment & change status' : 'Add comment' }}
       </button>
     </div>
     @if (!completed() && !text().trim() && !statusChanged()) {
-      <p class="muted small">Write a comment or pick a different status to enable the button.</p>
+      <p class="text-muted text-sm">Write a comment or pick a different status to enable the button.</p>
     }
     @if (formError(); as e) {
-      <p class="error" role="alert">{{ e }}</p>
+      <p class="text-danger" role="alert">{{ e }}</p>
     }
   </form>
 
-  <div class="filters compact" role="search" aria-label="Filter comments">
-    <div class="field grow">
+  <div class="mb-4 flex flex-wrap items-end gap-3 [&_.check]:mb-2 [&_.field]:mb-0 my-3 border-t border-border pt-3" role="search" aria-label="Filter comments">
+    <div class="field flex-[1_1_200px]">
       <label for="c-q">Search text</label>
       <input id="c-q" type="search" [value]="q()" (input)="onQuery($event)" placeholder="Search…" />
     </div>
@@ -74,23 +74,23 @@
       </select>
     </div>
     @if (hasFilters()) {
-      <button type="button" class="btn small" (click)="clearFilters()">Clear filters</button>
+      <button type="button" class="btn btn-sm" (click)="clearFilters()">Clear filters</button>
     }
   </div>
 
   @if (loadError(); as e) {
-    <p class="error" role="alert">{{ e }} <button type="button" class="btn small" (click)="reload()">Retry</button></p>
+    <p class="text-danger" role="alert">{{ e }} <button type="button" class="btn btn-sm" (click)="reload()">Retry</button></p>
   }
 
   @if (loading()) {
-    <p class="muted" role="status">Loading comments…</p>
+    <p class="text-muted" role="status">Loading comments…</p>
   } @else if (items().length === 0) {
-    <p class="muted empty-line">{{ hasFilters() ? 'No comments match the filters.' : 'No comments yet.' }}</p>
+    <p class="text-muted py-3">{{ hasFilters() ? 'No comments match the filters.' : 'No comments yet.' }}</p>
   } @else {
-    <ol class="comment-list">
+    <ol class="">
       @for (c of items(); track c.id) {
-        <li class="comment" [class.system]="c.type === 'system'">
-          <div class="comment-head">
+        <li class="border-b border-border py-2.5" [class.text-muted]="c.type === 'system'">
+          <div class="flex flex-wrap items-center gap-2">
             <strong><app-user-name [user]="c.createdBy" /></strong>
             @if (c.type === 'system') {
               <span class="tag" title="Generated automatically">system</span>
@@ -98,9 +98,9 @@
             @if (c.statusChange) {
               <app-status-badge [status]="c.statusChange" />
             }
-            <time class="muted small" [attr.datetime]="c.createdAt">{{ c.createdAt | date: 'medium' }}</time>
+            <time class="text-muted text-sm" [attr.datetime]="c.createdAt">{{ c.createdAt | date: 'medium' }}</time>
           </div>
-          <p class="pre-line">{{ c.text }}</p>
+          <p class="mt-1 mb-0 whitespace-pre-line wrap-anywhere">{{ c.text }}</p>
         </li>
       }
     </ol>

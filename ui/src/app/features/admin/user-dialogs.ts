@@ -20,14 +20,14 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
           <label for="u-username">Username</label>
           <input id="u-username" name="username" maxlength="40" autocomplete="off" autofocus [(ngModel)]="username" />
           @if (username() && !usernameOk()) {
-            <span class="error small">3–40 characters: letters, digits, “.”, “_” or “-”.</span>
+            <span class="text-danger text-sm">3–40 characters: letters, digits, “.”, “_” or “-”.</span>
           }
         </div>
         <div class="field">
           <label for="u-email">Email</label>
           <input id="u-email" name="email" type="email" autocomplete="off" [(ngModel)]="email" />
           @if (email() && !emailOk()) {
-            <span class="error small">Enter a valid email address.</span>
+            <span class="text-danger text-sm">Enter a valid email address.</span>
           }
         </div>
         <div class="field">
@@ -38,28 +38,28 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
           <label for="u-pass">Initial password (min. 8 characters)</label>
           <input id="u-pass" name="password" type="password" autocomplete="new-password" [(ngModel)]="password" />
           @if (password() && password().length < 8) {
-            <span class="error small">At least 8 characters.</span>
+            <span class="text-danger text-sm">At least 8 characters.</span>
           }
         </div>
         <fieldset class="field">
           <legend>Scopes</legend>
           @if (scopes.length === 0) {
-            <span class="muted small">No scopes exist yet.</span>
+            <span class="text-muted text-sm">No scopes exist yet.</span>
           }
           @for (s of scopes; track s.slug) {
-            <label class="check" [for]="'u-scope-' + s.slug">
+            <label class="check mb-1 flex" [for]="'u-scope-' + s.slug">
               <input type="checkbox" [id]="'u-scope-' + s.slug" [checked]="selected().has(s.slug)" (change)="toggle(s.slug, $event)" />
               {{ s.name }}
             </label>
           }
         </fieldset>
         @if (error(); as e) {
-          <p class="error" role="alert">{{ e }}</p>
+          <p class="text-danger" role="alert">{{ e }}</p>
         }
       </form>
       <ng-container footer>
         <button type="button" class="btn" (click)="ref.close(undefined)">Cancel</button>
-        <button type="submit" form="user-form" class="btn primary" [disabled]="busy() || !valid()">Create user</button>
+        <button type="submit" form="user-form" class="btn btn-primary" [disabled]="busy() || !valid()">Create user</button>
       </ng-container>
     </app-modal>
   `,
@@ -130,12 +130,12 @@ export class CreateUserDialog {
           <input id="pw-new" name="password" type="password" autocomplete="new-password" autofocus [(ngModel)]="password" />
         </div>
         @if (error(); as e) {
-          <p class="error" role="alert">{{ e }}</p>
+          <p class="text-danger" role="alert">{{ e }}</p>
         }
       </form>
       <ng-container footer>
         <button type="button" class="btn" (click)="ref.close(false)">Cancel</button>
-        <button type="submit" form="pw-form" class="btn primary" [disabled]="busy() || password().length < 8 || password().length > 128">Set password</button>
+        <button type="submit" form="pw-form" class="btn btn-primary" [disabled]="busy() || password().length < 8 || password().length > 128">Set password</button>
       </ng-container>
     </app-modal>
   `,

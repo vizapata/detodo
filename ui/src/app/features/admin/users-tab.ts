@@ -12,18 +12,18 @@ import { ToastService } from '../../ui/toast.service';
   imports: [DatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="panel-head">
+    <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
       <h2>Users</h2>
-      <button type="button" class="btn primary" (click)="create()">New user</button>
+      <button type="button" class="btn btn-primary" (click)="create()">New user</button>
     </div>
     @if (error(); as e) {
-      <p class="error" role="alert">{{ e }}</p>
+      <p class="text-danger" role="alert">{{ e }}</p>
     }
     @if (loading()) {
-      <p class="muted" role="status">Loading users…</p>
+      <p class="text-muted" role="status">Loading users…</p>
     } @else {
-      <div class="table-wrap">
-        <table class="table users">
+      <div class="overflow-x-auto rounded-lg border border-border bg-surface">
+        <table class="table">
           <caption class="sr-only">Users</caption>
           <thead>
             <tr>
@@ -39,12 +39,12 @@ import { ToastService } from '../../ui/toast.service';
               <tr>
                 <td data-label="User">
                   <strong>{{ u.displayName }}</strong>
-                  <div class="muted small">{{ u.username }}</div>
+                  <div class="text-muted text-sm">{{ u.username }}</div>
                   @if (u.isAdmin) {
                     <span class="tag">Admin</span>
                   }
                   @if (u.blocked) {
-                    <span class="tag tag-danger">Blocked</span>
+                    <span class="tag border-danger text-danger">Blocked</span>
                   }
                   @if (u.id === meId()) {
                     <span class="tag">You</span>
@@ -52,13 +52,13 @@ import { ToastService } from '../../ui/toast.service';
                 </td>
                 <td data-label="Email">{{ u.email }}</td>
                 <td data-label="Scopes">
-                  <details class="scope-details">
-                    <summary>{{ u.scopeIds.length }} of {{ scopes().length }} scopes</summary>
+                  <details class="">
+                    <summary class="cursor-pointer">{{ u.scopeIds.length }} of {{ scopes().length }} scopes</summary>
                     @if (scopes().length === 0) {
-                      <span class="muted small">No scopes exist yet.</span>
+                      <span class="text-muted text-sm">No scopes exist yet.</span>
                     }
                     @for (s of scopes(); track s.slug) {
-                      <label class="check small" [for]="'us-' + u.id + '-' + s.slug">
+                      <label class="check mt-1 mr-0 flex text-sm" [for]="'us-' + u.id + '-' + s.slug">
                         <input type="checkbox" [id]="'us-' + u.id + '-' + s.slug" [checked]="u.scopeIds.includes(s.slug)"
                           [disabled]="busyId() === u.id" (change)="toggleScope(u, s, $event)" />
                         {{ s.name }}
@@ -68,13 +68,13 @@ import { ToastService } from '../../ui/toast.service';
                 </td>
                 <td data-label="Created">{{ u.createdAt | date: 'mediumDate' }}</td>
                 <td class="actions-cell">
-                  <button type="button" class="btn small" (click)="setPassword(u)">Set password</button>
+                  <button type="button" class="btn btn-sm" (click)="setPassword(u)">Set password</button>
                   @if (u.blocked) {
-                    <button type="button" class="btn small" (click)="unblock(u)">Unblock</button>
+                    <button type="button" class="btn btn-sm" (click)="unblock(u)">Unblock</button>
                   } @else {
-                    <button type="button" class="btn small" [disabled]="protectedUser(u)" [attr.title]="protectedReason(u, 'blocked')" (click)="block(u)">Block</button>
+                    <button type="button" class="btn btn-sm" [disabled]="protectedUser(u)" [attr.title]="protectedReason(u, 'blocked')" (click)="block(u)">Block</button>
                   }
-                  <button type="button" class="btn small danger" [disabled]="protectedUser(u)" [attr.title]="protectedReason(u, 'deleted')" (click)="remove(u)">Delete</button>
+                  <button type="button" class="btn btn-sm btn-danger" [disabled]="protectedUser(u)" [attr.title]="protectedReason(u, 'deleted')" (click)="remove(u)">Delete</button>
                 </td>
               </tr>
             }

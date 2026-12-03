@@ -5,7 +5,7 @@ import { UserRef } from '../core/models';
 @Component({
   selector: 'app-user-name',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `{{ user().name }}@if (user().removed) {<span class="muted"> (removed)</span>}`,
+  template: `{{ user().name }}@if (user().removed) {<span class="text-muted"> (removed)</span>}`,
 })
 export class UserName {
   readonly user = input.required<UserRef>();

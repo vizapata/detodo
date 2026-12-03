@@ -6,6 +6,7 @@ import { ApiService } from '../../core/api.service';
 import { AuthService } from '../../core/auth.service';
 import { DashboardState } from '../../core/dashboard-state.service';
 import { elapsedMs, formatElapsed, formatProgress } from '../../core/format';
+import { statusBarClass } from '../../core/status';
 import { ProjectDetail } from '../../core/models';
 import { DialogService } from '../../ui/dialog.service';
 import { StatusBadge } from '../../ui/status-badge';
@@ -48,6 +49,7 @@ export class ProjectDetailPage {
     return ms === null ? null : formatElapsed(ms);
   });
   protected readonly formatProgress = formatProgress;
+  protected readonly statusBar = statusBarClass;
 
   private seq = 0;
 

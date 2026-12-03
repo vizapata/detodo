@@ -8,10 +8,10 @@ import { ModalComponent } from './modal';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <app-modal [heading]="data.title">
-      <p class="pre-line">{{ data.message }}</p>
+      <p class="whitespace-pre-line wrap-anywhere">{{ data.message }}</p>
       <ng-container footer>
         <button type="button" class="btn" autofocus (click)="ref.close(false)">{{ data.cancelLabel ?? 'Cancel' }}</button>
-        <button type="button" class="btn" [class.danger]="data.danger" [class.primary]="!data.danger" (click)="ref.close(true)">
+        <button type="button" class="btn" [class.btn-danger]="data.danger" [class.btn-primary]="!data.danger" (click)="ref.close(true)">
           {{ data.confirmLabel ?? 'Confirm' }}
         </button>
       </ng-container>

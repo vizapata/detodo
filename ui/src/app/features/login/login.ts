@@ -10,7 +10,7 @@ import { DashboardState } from '../../core/dashboard-state.service';
   imports: [FormsModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <section class="card narrow">
+    <section class="card mx-auto my-10 max-w-105">
       <h1>Sign in to detodo</h1>
       <form (ngSubmit)="submit()" novalidate>
         <div class="field">
@@ -22,13 +22,13 @@ import { DashboardState } from '../../core/dashboard-state.service';
           <input id="password" name="password" type="password" autocomplete="current-password" required [(ngModel)]="password" />
         </div>
         @if (error(); as e) {
-          <p class="error" role="alert">{{ e }}</p>
+          <p class="text-danger" role="alert">{{ e }}</p>
         }
-        <button class="btn primary" type="submit" [disabled]="busy() || !login().trim() || !password()">
+        <button class="btn btn-primary" type="submit" [disabled]="busy() || !login().trim() || !password()">
           {{ busy() ? 'Signing in…' : 'Sign in' }}
         </button>
       </form>
-      <p class="muted small">There is no self-registration. Ask your administrator for an account or a password reset.</p>
+      <p class="text-muted text-sm">There is no self-registration. Ask your administrator for an account or a password reset.</p>
     </section>
   `,
 })

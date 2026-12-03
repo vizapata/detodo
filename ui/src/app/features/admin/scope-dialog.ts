@@ -34,20 +34,20 @@ export function slugify(name: string): string {
           <label for="sc-slug">Slug</label>
           <input id="sc-slug" name="slug" maxlength="40" [readOnly]="!!scope" [ngModel]="slug()" (ngModelChange)="onSlug($event)"
             aria-describedby="sc-slug-help" [attr.aria-invalid]="slugError() ? 'true' : null" />
-          <span id="sc-slug-help" class="muted small">
+          <span id="sc-slug-help" class="text-muted text-sm">
             {{ scope ? 'The slug cannot be changed.' : 'Lowercase letters, digits and hyphens. Cannot be changed later.' }}
           </span>
           @if (slugError(); as e) {
-            <span class="error small">{{ e }}</span>
+            <span class="text-danger text-sm">{{ e }}</span>
           }
         </div>
         @if (error(); as e) {
-          <p class="error" role="alert">{{ e }}</p>
+          <p class="text-danger" role="alert">{{ e }}</p>
         }
       </form>
       <ng-container footer>
         <button type="button" class="btn" (click)="ref.close(undefined)">Cancel</button>
-        <button type="submit" form="scope-form" class="btn primary" [disabled]="busy() || !name().trim() || !!slugError() || !slug()">
+        <button type="submit" form="scope-form" class="btn btn-primary" [disabled]="busy() || !name().trim() || !!slugError() || !slug()">
           {{ scope ? 'Save' : 'Create scope' }}
         </button>
       </ng-container>

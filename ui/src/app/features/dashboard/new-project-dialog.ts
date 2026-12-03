@@ -18,26 +18,26 @@ export interface NewProjectData {
   template: `
     <app-modal heading="New project">
       <form id="new-project-form" (ngSubmit)="submit()" novalidate>
-        <p class="muted small">Scope: {{ data.scopeName }}</p>
+        <p class="text-muted text-sm">Scope: {{ data.scopeName }}</p>
         <div class="field">
           <label for="np-title">Title</label>
           <input id="np-title" name="title" maxlength="120" autofocus required [(ngModel)]="title" [attr.aria-invalid]="titleError() ? 'true' : null" />
           @if (titleError(); as e) {
-            <span class="error small">{{ e }}</span>
+            <span class="text-danger text-sm">{{ e }}</span>
           }
         </div>
         <div class="field">
           <label for="np-desc">Description (optional)</label>
           <textarea id="np-desc" name="description" rows="4" maxlength="2000" [(ngModel)]="description"></textarea>
-          <span class="muted small counter">{{ description().length }}/2000</span>
+          <span class="text-muted text-sm text-right">{{ description().length }}/2000</span>
         </div>
         @if (error(); as e) {
-          <p class="error" role="alert">{{ e }}</p>
+          <p class="text-danger" role="alert">{{ e }}</p>
         }
       </form>
       <ng-container footer>
         <button type="button" class="btn" (click)="ref.close(undefined)">Cancel</button>
-        <button type="submit" form="new-project-form" class="btn primary" [disabled]="busy() || !title().trim()">Create project</button>
+        <button type="submit" form="new-project-form" class="btn btn-primary" [disabled]="busy() || !title().trim()">Create project</button>
       </ng-container>
     </app-modal>
   `,

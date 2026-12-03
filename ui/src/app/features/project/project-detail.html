@@ -1,59 +1,59 @@
-<section class="page">
+<section class="">
   <p><a routerLink="/dashboard">← Back to dashboard</a></p>
 
   @if (loadError(); as e) {
-    <div class="card empty" role="alert">
+    <div class="card px-4 py-7 text-center" role="alert">
       <p>{{ e }}</p>
       <a class="btn" routerLink="/dashboard">Back to dashboard</a>
     </div>
   } @else if (project(); as p) {
-    <article class="card project-info">
-      <header class="project-head">
+    <article class="card">
+      <header class="flex items-start justify-between gap-3">
         <div>
-          <h1>{{ p.title }}</h1>
-          <p class="muted small">Scope: {{ p.scope.name }}</p>
+          <h1 class="wrap-anywhere">{{ p.title }}</h1>
+          <p class="text-muted text-sm">Scope: {{ p.scope.name }}</p>
         </div>
         <app-status-badge [status]="p.status" />
       </header>
 
       @if (p.description) {
-        <p class="description pre-line">{{ p.description }}</p>
+        <p class="mt-2 mb-4 whitespace-pre-line wrap-anywhere">{{ p.description }}</p>
       } @else {
-        <p class="muted">No description.</p>
+        <p class="text-muted">No description.</p>
       }
 
-      <div class="progress-row">
-        <div class="progress" role="progressbar" [attr.aria-valuenow]="p.progress" aria-valuemin="0" aria-valuemax="100"
+      <div class="flex flex-wrap items-center gap-2.5">
+        <div class="progress h-2.5 flex-[1_1_200px]" role="progressbar" [attr.aria-valuenow]="p.progress" aria-valuemin="0" aria-valuemax="100"
           [attr.aria-label]="'Progress ' + formatProgress(p.progress)">
-          <div class="progress-bar" [class]="'progress-bar status-' + p.status" [style.width.%]="p.progress"></div>
+          <div class="h-full" [class]="statusBar(p.status)" [style.width.%]="p.progress"></div>
         </div>
         <strong>{{ formatProgress(p.progress) }}</strong>
-        <span class="muted small">{{ p.doneCount }} of {{ p.taskCount }} tasks done</span>
+        <span class="text-muted text-sm">{{ p.doneCount }} of {{ p.taskCount }} tasks done</span>
       </div>
 
-      <dl class="meta">
-        <div><dt>Created by</dt><dd><app-user-name [user]="p.createdBy" /></dd></div>
-        <div><dt>Created</dt><dd>{{ p.createdAt | date: 'medium' }}</dd></div>
+      <dl class="my-4 flex flex-wrap gap-x-8 gap-y-2">
+        <div><dt class="text-xs tracking-[0.04em] text-muted uppercase">Created by</dt><dd><app-user-name [user]="p.createdBy" /></dd></div>
+        <div><dt class="text-xs tracking-[0.04em] text-muted uppercase">Created</dt><dd>{{ p.createdAt | date: 'medium' }}</dd></div>
         @if (elapsed(); as el) {
-          <div><dt>{{ completed() ? 'Total time' : 'Elapsed' }}</dt><dd>{{ el }}</dd></div>
+          <div><dt class="text-xs tracking-[0.04em] text-muted uppercase">{{ completed() ? 'Total time' : 'Elapsed' }}</dt><dd>{{ el }}</dd></div>
         }
       </dl>
 
-      <div class="actions">
+      <div class="flex flex-wrap gap-2">
         <button type="button" class="btn" [disabled]="completed()" aria-describedby="completed-note" (click)="edit()">Edit</button>
         <button type="button" class="btn" (click)="clone()">Clone</button>
-        <button type="button" class="btn danger" (click)="remove()">Delete</button>
+        <button type="button" class="btn btn-danger" (click)="remove()">Delete</button>
       </div>
       @if (completed()) {
         <p id="completed-note" class="note">This project is completed. It is read-only: you can still comment, view archived tasks, clone or delete it.</p>
       }
     </article>
 
-    <div class="detail-grid">
+    <div class="grid grid-cols-1 gap-4 min-[1000px]:grid-cols-2 min-[1000px]:items-start">
       <app-tasks-panel [project]="p" [rev]="tasksRev()" (projectChanged)="onProjectChanged($event)" (conflict)="refreshAll()" />
       <app-comments-panel [project]="p" [rev]="commentsRev()" (commentAdded)="onCommentAdded($event)" (conflict)="refreshAll()" />
     </div>
   } @else if (loading()) {
-    <p class="muted" role="status">Loading project…</p>
+    <p class="text-muted" role="status">Loading project…</p>
   }
 </section>

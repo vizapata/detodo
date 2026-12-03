@@ -21,14 +21,14 @@ export type CloneResult = ProjectDetail;
   template: `
     <app-modal heading="Clone project">
       <form id="clone-form" (ngSubmit)="submit()" novalidate>
-        <p class="muted small">Tasks are copied (not done, unassigned, unarchived). Comments are not copied.</p>
+        <p class="text-muted text-sm">Tasks are copied (not done, unassigned, unarchived). Comments are not copied.</p>
         <div class="field">
           <label for="cl-title">Title</label>
           <input id="cl-title" name="title" maxlength="120" autofocus required [(ngModel)]="title" />
           @if (availabilityError(); as e) {
-            <span class="error small">{{ e }}</span>
+            <span class="text-danger text-sm">{{ e }}</span>
           } @else if (checking()) {
-            <span class="muted small">Checking title…</span>
+            <span class="text-muted text-sm">Checking title…</span>
           }
         </div>
         <div class="field">
@@ -40,12 +40,12 @@ export type CloneResult = ProjectDetail;
           </select>
         </div>
         @if (error(); as e) {
-          <p class="error" role="alert">{{ e }}</p>
+          <p class="text-danger" role="alert">{{ e }}</p>
         }
       </form>
       <ng-container footer>
         <button type="button" class="btn" (click)="ref.close(undefined)">Cancel</button>
-        <button type="submit" form="clone-form" class="btn primary" [disabled]="busy() || !title().trim() || !!availabilityError()">Clone</button>
+        <button type="submit" form="clone-form" class="btn btn-primary" [disabled]="busy() || !title().trim() || !!availabilityError()">Clone</button>
       </ng-container>
     </app-modal>
   `,

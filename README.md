@@ -5,7 +5,7 @@ The full product definition is in [spec.md](spec.md).
 
 | Part | Path | Stack |
 |---|---|---|
-| Frontend | [ui/](ui) | Angular 22 (standalone, signals, zoneless), hash routing |
+| Frontend | [ui/](ui) | Angular 22 (standalone, signals, zoneless), Tailwind CSS 4, hash routing |
 | Backend | [api/](api) | Node.js 24, Express 5, TypeScript, Firestore |
 | Deployment | [deploy/](deploy) | Cloud Run (API) + Firebase Hosting (UI), shell scripts |
 | Docs | [docs/](docs) | [Architecture](docs/architecture.md), [REST API](docs/api.md), [Decisions](docs/decisions.md), [Deployment](docs/deployment.md) |

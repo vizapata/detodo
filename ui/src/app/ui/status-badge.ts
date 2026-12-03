@@ -1,13 +1,15 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { Status } from '../core/models';
-import { statusLabel } from '../core/status';
+import { statusBadgeClass, statusLabel } from '../core/status';
+
+const BADGE = 'inline-flex items-center gap-[5px] rounded-full px-[9px] py-0.5 text-sm font-semibold whitespace-nowrap';
 
 /** Status pill: colour + icon + text (never colour only). */
 @Component({
   selector: 'app-status-badge',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <span class="badge" [class]="'badge status-' + status()">
+    <span [class]="badgeClass()">
       <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false">
         @switch (status()) {
           @case ('not_started') {
@@ -31,6 +33,7 @@ import { statusLabel } from '../core/status';
 })
 export class StatusBadge {
   readonly status = input.required<Status>();
+  protected readonly badgeClass = computed(() => `${BADGE} ${statusBadgeClass(this.status())}`);
   protected label(): string {
     return statusLabel(this.status());
   }

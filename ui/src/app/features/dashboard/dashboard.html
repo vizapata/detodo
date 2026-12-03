@@ -1,7 +1,7 @@
-<section class="page">
+<section class="">
   @if (auth.me(); as me) {
     @if (me.scopes.length === 0) {
-      <div class="card empty">
+      <div class="card px-4 py-7 text-center">
         <h1>No scopes assigned</h1>
         <p>You are not assigned to any scope yet. Please contact the administrator.</p>
         @if (me.isAdmin) {
@@ -9,10 +9,10 @@
         }
       </div>
     } @else {
-      <div class="page-head">
+      <div class="mb-3 flex flex-wrap items-center justify-between gap-3">
         <h1>Projects</h1>
-        <div class="head-actions">
-          <label class="inline-field" for="scope-switch">
+        <div class="flex flex-wrap items-center gap-3">
+          <label class="inline-flex items-center gap-2 text-[0.875rem] font-semibold" for="scope-switch">
             Scope
             <select id="scope-switch" [value]="state.scopeId()" (change)="switchScope($event)">
               @for (s of me.scopes; track s.slug) {
@@ -20,19 +20,19 @@
               }
             </select>
           </label>
-          <button type="button" class="btn primary" (click)="newProject()">New project</button>
+          <button type="button" class="btn btn-primary" (click)="newProject()">New project</button>
         </div>
       </div>
 
-      <div class="tabs" role="tablist" aria-label="Project state">
-        <button type="button" role="tab" id="tab-pending" class="tab" [class.active]="state.tab() === 'pending'"
+      <div class="mb-4 flex gap-1 border-b border-border" role="tablist" aria-label="Project state">
+        <button type="button" role="tab" id="tab-pending" class="tab"
           [attr.aria-selected]="state.tab() === 'pending'" aria-controls="project-panel" (click)="state.setTab('pending')">Pending</button>
-        <button type="button" role="tab" id="tab-done" class="tab" [class.active]="state.tab() === 'done'"
+        <button type="button" role="tab" id="tab-done" class="tab"
           [attr.aria-selected]="state.tab() === 'done'" aria-controls="project-panel" (click)="state.setTab('done')">Done</button>
       </div>
 
-      <div class="filters" role="search">
-        <div class="field grow">
+      <div class="mb-4 flex flex-wrap items-end gap-3 [&_.check]:mb-2 [&_.field]:mb-0" role="search">
+        <div class="field flex-[1_1_200px]">
           <label for="flt-q">Search title or description</label>
           <input id="flt-q" type="search" [value]="state.q()" (input)="onQuery($event)" placeholder="Search…" />
         </div>
@@ -52,34 +52,34 @@
           Assigned to me
         </label>
         @if (state.hasFilters()) {
-          <button type="button" class="btn small" (click)="clearFilters()">Clear filters</button>
+          <button type="button" class="btn btn-sm" (click)="clearFilters()">Clear filters</button>
         }
       </div>
 
       @if (error(); as e) {
-        <p class="error" role="alert">{{ e }} <button type="button" class="btn small" (click)="refresh()">Retry</button></p>
+        <p class="text-danger" role="alert">{{ e }} <button type="button" class="btn btn-sm" (click)="refresh()">Retry</button></p>
       }
 
       <div id="project-panel" role="tabpanel" [attr.aria-labelledby]="state.tab() === 'pending' ? 'tab-pending' : 'tab-done'"
         [attr.aria-busy]="loading()">
         @if (loaded() && items().length === 0 && !loading()) {
-          <div class="card empty">
+          <div class="card px-4 py-7 text-center">
             <p><strong>No projects found.</strong></p>
             @if (state.hasFilters()) {
               <button type="button" class="btn" (click)="clearFilters()">Clear filters</button>
             }
           </div>
         } @else {
-          <div class="table-wrap" [class.loading]="loading()">
+          <div class="overflow-x-auto rounded-lg border border-border bg-surface" [class.opacity-60]="loading()">
             <table class="table">
               <caption class="sr-only">Projects in {{ scopeName() }}</caption>
               <thead>
                 <tr>
                   @for (c of columns; track c.key) {
                     <th scope="col" [attr.aria-sort]="ariaSort(c.key)">
-                      <button type="button" class="sort-btn" (click)="sortBy(c.key)">
+                      <button type="button" class="font-semibold" (click)="sortBy(c.key)">
                         {{ c.label }}
-                        <span aria-hidden="true" class="sort-arrow">{{ state.sort() === c.key ? (state.dir() === 'asc' ? '▲' : '▼') : '' }}</span>
+                        <span aria-hidden="true" class="inline-block w-[1em] text-[0.7rem]">{{ state.sort() === c.key ? (state.dir() === 'asc' ? '▲' : '▼') : '' }}</span>
                       </button>
                     </th>
                   }
@@ -88,17 +88,17 @@
               </thead>
               <tbody>
                 @for (p of items(); track p.id) {
-                  <tr class="row-link" (click)="open(p)">
+                  <tr class="cursor-pointer hover:bg-surface-2" (click)="open(p)">
                     <td data-label="Title"><a [routerLink]="['/projects', p.id]" (click)="$event.stopPropagation()">{{ p.title }}</a></td>
                     <td data-label="Status"><app-status-badge [status]="p.status" /></td>
                     <td data-label="Progress">
-                      <div class="progress-cell">
+                      <div class="flex min-w-[150px] items-center gap-2">
                         <div class="progress" role="progressbar" [attr.aria-valuenow]="p.progress" aria-valuemin="0" aria-valuemax="100"
                           [attr.aria-label]="'Progress ' + formatProgress(p.progress)">
-                          <div class="progress-bar" [class]="'progress-bar status-' + p.status" [style.width.%]="p.progress"></div>
+                          <div class="h-full" [class]="statusBar(p.status)" [style.width.%]="p.progress"></div>
                         </div>
                         <span>{{ formatProgress(p.progress) }}</span>
-                        <span class="muted small">({{ p.doneCount }}/{{ p.taskCount }})</span>
+                        <span class="text-muted text-sm">({{ p.doneCount }}/{{ p.taskCount }})</span>
                       </div>
                     </td>
                     <td data-label="Created">{{ p.createdAt | date: 'mediumDate' }}</td>

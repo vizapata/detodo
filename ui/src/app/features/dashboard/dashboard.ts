@@ -8,7 +8,7 @@ import { AuthService } from '../../core/auth.service';
 import { DashboardState } from '../../core/dashboard-state.service';
 import { formatProgress } from '../../core/format';
 import { ProjectDetail, ProjectListQuery, ProjectSortKey, ProjectSummary } from '../../core/models';
-import { PENDING_STATUSES, statusLabel } from '../../core/status';
+import { PENDING_STATUSES, statusBarClass, statusLabel } from '../../core/status';
 import { DialogService } from '../../ui/dialog.service';
 import { Pager } from '../../ui/pager';
 import { StatusBadge } from '../../ui/status-badge';
@@ -42,6 +42,7 @@ export class DashboardPage {
   protected readonly pendingStatuses = PENDING_STATUSES;
   protected readonly statusLabel = statusLabel;
   protected readonly formatProgress = formatProgress;
+  protected readonly statusBar = statusBarClass;
   protected readonly columns: Column[] = [
     { key: 'title', label: 'Title' },
     { key: 'status', label: 'Status' },

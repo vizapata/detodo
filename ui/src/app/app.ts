@@ -11,27 +11,27 @@ import { errorMessage } from './core/api-error';
   imports: [RouterOutlet, RouterLink, RouterLinkActive, ToastHost],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <a class="skip-link" href="#main">Skip to content</a>
-    <header class="app-header">
-      <a class="brand" routerLink="/dashboard">detodo</a>
+    <a class="absolute top-0 -left-[999px] z-100 bg-primary px-3 py-2 text-on-primary focus:top-2 focus:left-2" href="#main">Skip to content</a>
+    <header class="sticky top-0 z-10 flex items-center gap-4 border-b border-border bg-surface px-4 py-2.5 max-sm:flex-wrap max-sm:gap-2">
+      <a class="text-xl font-bold text-fg no-underline" routerLink="/dashboard">detodo</a>
       @if (auth.me(); as me) {
-        <nav class="app-nav" aria-label="Main">
-          <a routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
+        <nav class="flex flex-1 gap-3" aria-label="Main">
+          <a class="rounded-md px-2 py-1 text-muted no-underline hover:bg-surface-2 hover:text-fg" routerLink="/dashboard" routerLinkActive="bg-surface-2! text-fg!">Dashboard</a>
           @if (me.isAdmin) {
-            <a routerLink="/admin" routerLinkActive="active">Admin</a>
+            <a class="rounded-md px-2 py-1 text-muted no-underline hover:bg-surface-2 hover:text-fg" routerLink="/admin" routerLinkActive="bg-surface-2! text-fg!">Admin</a>
           }
         </nav>
-        <details class="user-menu" #menu>
-          <summary aria-label="User menu">{{ me.displayName }}</summary>
-          <div class="user-menu-panel">
-            <p class="muted small">{{ me.username }} · {{ me.email }}</p>
-            <button type="button" class="btn small" (click)="menu.open = false; changePassword()">Change password</button>
-            <button type="button" class="btn small" (click)="menu.open = false; logout()">Log out</button>
+        <details class="relative" #menu>
+          <summary class="max-w-[40vw] cursor-pointer list-none truncate rounded-full border border-border px-2.5 py-1 [&::-webkit-details-marker]:hidden" aria-label="User menu">{{ me.displayName }}</summary>
+          <div class="absolute top-[calc(100%+6px)] right-0 flex min-w-55 flex-col gap-2 rounded-lg border border-border bg-surface p-3 shadow-[0_8px_24px_rgb(0_0_0/0.15)]">
+            <p class="text-muted text-sm">{{ me.username }} · {{ me.email }}</p>
+            <button type="button" class="btn btn-sm" (click)="menu.open = false; changePassword()">Change password</button>
+            <button type="button" class="btn btn-sm" (click)="menu.open = false; logout()">Log out</button>
           </div>
         </details>
       }
     </header>
-    <main id="main" class="app-main" tabindex="-1"><router-outlet /></main>
+    <main id="main" class="mx-auto max-w-[1100px] px-4 pt-5 pb-15" tabindex="-1"><router-outlet /></main>
     <app-toast-host />
   `,
 })

@@ -7,19 +7,19 @@ let counter = 0;
   selector: 'app-pager',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <nav class="pager" aria-label="Pagination">
-      <label class="pager-size" [attr.for]="id">
+    <nav class="mt-3 flex flex-wrap items-center justify-end gap-2.5 text-[0.875rem] max-sm:justify-start" aria-label="Pagination">
+      <label class="mr-auto inline-flex items-center gap-1.5" [attr.for]="id">
         Per page
-        <select [id]="id" [value]="pageSize()" (change)="onSize($event)">
+        <select class="px-1.5 py-[3px]" [id]="id" [value]="pageSize()" (change)="onSize($event)">
           @for (s of sizes; track s) {
             <option [value]="s" [selected]="s === pageSize()">{{ s }}</option>
           }
         </select>
       </label>
-      <span class="pager-range" aria-live="polite">{{ rangeText() }}</span>
-      <button type="button" class="btn small" [disabled]="page() <= 1" (click)="pageChange.emit(page() - 1)">Previous</button>
-      <span class="pager-page">Page {{ page() }} / {{ pages() }}</span>
-      <button type="button" class="btn small" [disabled]="page() >= pages()" (click)="pageChange.emit(page() + 1)">Next</button>
+      <span class="" aria-live="polite">{{ rangeText() }}</span>
+      <button type="button" class="btn btn-sm" [disabled]="page() <= 1" (click)="pageChange.emit(page() - 1)">Previous</button>
+      <span class="">Page {{ page() }} / {{ pages() }}</span>
+      <button type="button" class="btn btn-sm" [disabled]="page() >= pages()" (click)="pageChange.emit(page() + 1)">Next</button>
     </nav>
   `,
 })

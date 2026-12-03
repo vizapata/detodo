@@ -8,18 +8,18 @@ import { UsersTab } from './users-tab';
   imports: [RouterLink, ScopesTab, UsersTab],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <section class="page admin">
-      <div class="page-head">
+    <section class="">
+      <div class="mb-3 flex flex-wrap items-center justify-between gap-3">
         <h1>Administration</h1>
         <a routerLink="/dashboard">← Back to dashboard</a>
       </div>
-      <p class="muted small">
+      <p class="text-muted text-sm">
         The admin area manages scopes and users. For project work the admin is a regular user and only sees scopes they are assigned to.
       </p>
-      <div class="tabs" role="tablist" aria-label="Admin sections">
-        <button type="button" role="tab" id="tab-scopes" class="tab" [class.active]="tab() === 'scopes'" [attr.aria-selected]="tab() === 'scopes'"
+      <div class="mb-4 flex gap-1 border-b border-border" role="tablist" aria-label="Admin sections">
+        <button type="button" role="tab" id="tab-scopes" class="tab" [attr.aria-selected]="tab() === 'scopes'"
           aria-controls="admin-panel" (click)="tab.set('scopes')">Scopes</button>
-        <button type="button" role="tab" id="tab-users" class="tab" [class.active]="tab() === 'users'" [attr.aria-selected]="tab() === 'users'"
+        <button type="button" role="tab" id="tab-users" class="tab" [attr.aria-selected]="tab() === 'users'"
           aria-controls="admin-panel" (click)="tab.set('users')">Users</button>
       </div>
       <div id="admin-panel" role="tabpanel" [attr.aria-labelledby]="'tab-' + tab()">

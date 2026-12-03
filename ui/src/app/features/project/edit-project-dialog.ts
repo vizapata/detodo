@@ -19,21 +19,21 @@ export type EditProjectResult = ProjectDetail | 'conflict';
           <label for="ep-title">Title</label>
           <input id="ep-title" name="title" maxlength="120" autofocus required [(ngModel)]="title" />
           @if (titleError(); as e) {
-            <span class="error small">{{ e }}</span>
+            <span class="text-danger text-sm">{{ e }}</span>
           }
         </div>
         <div class="field">
           <label for="ep-desc">Description</label>
           <textarea id="ep-desc" name="description" rows="5" maxlength="2000" [(ngModel)]="description"></textarea>
-          <span class="muted small counter">{{ description().length }}/2000</span>
+          <span class="text-muted text-sm text-right">{{ description().length }}/2000</span>
         </div>
         @if (error(); as e) {
-          <p class="error" role="alert">{{ e }}</p>
+          <p class="text-danger" role="alert">{{ e }}</p>
         }
       </form>
       <ng-container footer>
         <button type="button" class="btn" (click)="ref.close(undefined)">Cancel</button>
-        <button type="submit" form="edit-project-form" class="btn primary" [disabled]="busy() || !changed() || !title().trim()">Save</button>
+        <button type="submit" form="edit-project-form" class="btn btn-primary" [disabled]="busy() || !changed() || !title().trim()">Save</button>
       </ng-container>
     </app-modal>
   `,

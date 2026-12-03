@@ -24,16 +24,16 @@ import { ModalComponent } from '../../ui/modal';
           <label for="cp-confirm">Repeat new password</label>
           <input id="cp-confirm" name="confirm" type="password" autocomplete="new-password" [(ngModel)]="confirm" />
           @if (confirm() && next() !== confirm()) {
-            <span class="error small">Passwords do not match.</span>
+            <span class="text-danger text-sm">Passwords do not match.</span>
           }
         </div>
         @if (error(); as e) {
-          <p class="error" role="alert">{{ e }}</p>
+          <p class="text-danger" role="alert">{{ e }}</p>
         }
       </form>
       <ng-container footer>
         <button type="button" class="btn" (click)="ref.close(false)">Cancel</button>
-        <button type="submit" form="change-password-form" class="btn primary" [disabled]="!valid() || busy()">Change password</button>
+        <button type="submit" form="change-password-form" class="btn btn-primary" [disabled]="!valid() || busy()">Change password</button>
       </ng-container>
     </app-modal>
   `,

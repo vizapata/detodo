@@ -18,7 +18,11 @@ Frontend of detodo, a minimalist project-management app. It talks to the REST AP
 - **Comments**: status select lists the current status (= no change) plus allowed transitions (`core/status.ts`); choosing Completed asks for confirmation first. Date filters are sent as local start/end of day converted to ISO.
 
 ## Gotchas
-- Component style budget is raised in `angular.json`, but keep CSS global anyway.
+- Styling is Tailwind CSS v4 (`@tailwindcss/postcss` via `.postcssrc.json`, `@import 'tailwindcss'` in `src/styles.css`); there are no component stylesheets. Write layout as utilities in templates. `styles.css` only holds the theme tokens, base element styles and a few `@apply` components (`btn`/`btn-primary`/`btn-danger`/`btn-sm`, `field`, `check`, `tab`, `tag`, `card`, `note`, `progress`, `table`, CDK drag classes).
+- Colours are semantic tokens (`bg-surface`, `text-muted`, `border-border`, `text-danger`, `bg-st-<status>-bg`…) backed by CSS variables that switch with `prefers-color-scheme`, so don't add `dark:` variants. Change colours in the `:root` blocks of `styles.css`.
+- Tailwind only emits classes it finds as complete strings. Never build class names from data (`'status-' + s`); per-status classes live in `core/status.ts` (`statusBadgeClass`, `statusBarClass`) and toast classes in `ui/toast-host.ts`.
+- Tabs are styled by `aria-selected` (the `tab` component); don't add an `active` class binding.
+- `text-sm` is redefined to 13px (the app's "small" text) in `styles.css`.
 - `Pager`/selects use `[selected]` on options because option lists can change after the value is bound.
 - Elapsed time is computed client-side from `startedAt`/`completedAt`; a 30 s timer refreshes it.
 - Hash URLs are literal Angular hash routes (`#/dashboard`), not `#dashboard`.

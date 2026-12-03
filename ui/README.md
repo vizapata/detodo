@@ -1,6 +1,6 @@
 # detodo UI
 
-Angular 22 single-page app for detodo. It needs the API from `../api` (see `../docs/api.md`).
+Angular 22 single-page app for detodo, styled with Tailwind CSS 4. It needs the API from `../api` (see `../docs/api.md`).
 
 ## Develop
 ```bash

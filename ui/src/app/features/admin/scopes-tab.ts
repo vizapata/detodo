@@ -12,19 +12,19 @@ import { ToastService } from '../../ui/toast.service';
   imports: [DatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="panel-head">
+    <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
       <h2>Scopes</h2>
-      <button type="button" class="btn primary" (click)="create()">New scope</button>
+      <button type="button" class="btn btn-primary" (click)="create()">New scope</button>
     </div>
     @if (error(); as e) {
-      <p class="error" role="alert">{{ e }}</p>
+      <p class="text-danger" role="alert">{{ e }}</p>
     }
     @if (loading()) {
-      <p class="muted" role="status">Loading scopes…</p>
+      <p class="text-muted" role="status">Loading scopes…</p>
     } @else if (scopes().length === 0) {
-      <div class="card empty"><p>No scopes yet. Create the first one.</p></div>
+      <div class="card px-4 py-7 text-center"><p>No scopes yet. Create the first one.</p></div>
     } @else {
-      <div class="table-wrap">
+      <div class="overflow-x-auto rounded-lg border border-border bg-surface">
         <table class="table">
           <caption class="sr-only">Scopes</caption>
           <thead>
@@ -37,8 +37,8 @@ import { ToastService } from '../../ui/toast.service';
                 <td data-label="Slug"><code>{{ s.slug }}</code></td>
                 <td data-label="Created">{{ s.createdAt | date: 'mediumDate' }}</td>
                 <td class="actions-cell">
-                  <button type="button" class="btn small" (click)="rename(s)">Rename</button>
-                  <button type="button" class="btn small danger" (click)="remove(s)">Delete</button>
+                  <button type="button" class="btn btn-sm" (click)="rename(s)">Rename</button>
+                  <button type="button" class="btn btn-sm btn-danger" (click)="remove(s)">Delete</button>
                 </td>
               </tr>
             }
