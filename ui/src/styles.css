@@ -1,4 +1,4 @@
-/* detodo — Tailwind CSS v4. Semantic colour tokens switch with the colour scheme (system, or the user menu's dark-mode toggle), so utilities
+/* detodo — Tailwind CSS v4. Semantic colour tokens switch with the colour scheme (system, or the user menu's theme select), so utilities
    like `bg-surface text-muted` need no `dark:` variants. Layout lives in template utilities; only
    repeated primitives (buttons, fields, tables…) are components below. */
 @import 'tailwindcss';
